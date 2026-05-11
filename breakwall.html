@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breakwall | CCTV · Data Networks · Access Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2a7b74;
+    --teal-dark: #1f5e59;
+    --teal-light: #358f87;
+    --white: #ffffff;
+    --black: #0d0d0d;
+    --grey: #f4f6f6;
+    --text: #1a1a1a;
+    --muted: #5a6e6d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 6%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(42,173,160,0.15);
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+
+  .nav-logo svg { width: 38px; height: 38px; }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--black);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--teal-dark) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 6%;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .hero-wave {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: var(--teal);
+    clip-path: ellipse(80% 100% at 100% 50%);
+    z-index: 0;
+  }
+
+  .hero-wave::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal-dark) 100%);
+    clip-path: ellipse(75% 85% at 95% 50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(42,173,160,0.12);
+    color: var(--teal-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(42,173,160,0.25);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: 2px;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 span { color: var(--teal); }
+
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 2px solid var(--teal);
+    color: var(--teal);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { background: var(--teal); color: white; transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-shield {
+    width: 260px;
+    height: 260px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  .hero-shield svg { width: 140px; height: 140px; filter: drop-shadow(0 4px 20px rgba(0,0,0,0.2)); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--black);
+    padding: 2rem 6%;
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--teal-light);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.3rem;
+  }
+
+  /* SERVICES */
+  #services {
+    padding: 7rem 6%;
+    background: var(--grey);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 2px;
+    color: var(--black);
+    line-height: 1.1;
+  }
+
+  .section-header p {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(42,173,160,0.1);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(42,173,160,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(42,173,160,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-icon svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.8rem;
+    color: var(--black);
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .service-list {
+    margin-top: 1.2rem;
+    list-style: none;
+  }
+
+  .service-list li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .service-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* WHY US */
+  #about {
+    padding: 7rem 6%;
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-bg-block {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-bg-block::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    top: -80px; right: -80px;
+  }
+
+  .about-bg-block svg { width: 120px; height: 120px; opacity: 0.9; }
+
+  .about-tag {
+    position: absolute;
+    bottom: -20px;
+    left: 30px;
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .about-tag-icon {
+    width: 42px; height: 42px;
+    background: rgba(42,173,160,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about-tag-icon svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 2; }
+
+  .about-tag-text strong { display: block; font-size: 0.95rem; color: var(--black); }
+  .about-tag-text span { font-size: 0.78rem; color: var(--muted); }
+
+  .about-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    letter-spacing: 2px;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-content h2 span { color: var(--teal); }
+
+  .about-content p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .feature-check {
+    width: 22px; height: 22px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-check svg { width: 12px; height: 12px; stroke: white; fill: none; stroke-width: 3; }
+
+  .feature-item span { font-size: 0.9rem; color: var(--text); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact {
+    padding: 7rem 6%;
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(42,173,160,0.15) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 2px;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-content h2 span { color: var(--teal-light); }
+
+  .contact-content p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .contact-item-icon {
+    width: 42px; height: 42px;
+    background: rgba(42,173,160,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--teal-light); fill: none; stroke-width: 2; }
+
+  .contact-item-info strong { display: block; color: white; font-size: 0.9rem; }
+  .contact-item-info span { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 0.9rem 1.2rem;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-input:focus { border-color: var(--teal); }
+
+  textarea.form-input { resize: vertical; min-height: 120px; }
+
+  .form-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-transform: uppercase;
+  }
+
+  .form-btn:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #080808;
+    padding: 2rem 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: white;
+  }
+
+  .footer-services {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+    .hero-wave { width: 100%; height: 40%; top: auto; bottom: 0; clip-path: ellipse(150% 60% at 50% 100%); }
+    .hero-visual { display: none; }
+    .hero-btns { justify-content: center; }
+    #about { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links { display: none; }
+    .stats-bar { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3L5 9v10c0 8.3 6 16 14 18 8-2 14-9.7 14-18V9L19 3z" fill="#2aada0" opacity="0.15" stroke="#2aada0" stroke-width="1.5"/>
+      <rect x="16" y="20" width="6" height="8" rx="1" fill="#2aada0"/>
+      <path d="M19 10l1.5 4h4l-3.5 2.5 1.5 4L19 18l-3.5 2.5 1.5-4L13.5 14h4z" fill="#2aada0"/>
+    </svg>
+    <span class="nav-logo-text">BREAKWALL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Cape Town · South Africa</div>
+    <h1>SECURE.<br><span>CONNECT.</span><br>CONTROL.</h1>
+    <p>Professional installation and support of CCTV, data networks, access control, and PABX systems — tailored for your business.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-shield">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 8L15 22v22c0 20 15 38.5 35 44 20-5.5 35-24 35-44V22L50 8z" fill="white" opacity="0.9" stroke="white" stroke-width="2"/>
+        <rect x="43" y="55" width="14" height="20" rx="2" fill="#2aada0"/>
+        <path d="M50 28l3 9h9l-7.5 5.5 3 9L50 47l-7.5 4.5 3-9L38 37h9z" fill="#2aada0"/>
+        <path d="M35 75 Q50 85 65 75" stroke="#2aada0" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-number">500+</div>
+    <div class="stat-label">Installations</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">10+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">24/7</div>
+    <div class="stat-label">Support</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <span class="section-tag">What We Do</span>
+    <h2>OUR SERVICES</h2>
+    <p>End-to-end technology solutions designed to keep your business connected and protected.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.5 5.5a9 9 0 0 1 13 0M2 2a14 14 0 0 1 20 0M8.5 8.5a5 5 0 0 1 7 0"/><line x1="12" y1="15" x2="12" y2="21"/></svg>
+      </div>
+      <h3>CCTV Systems</h3>
+      <p>Advanced surveillance cameras and monitoring systems to protect your premises 24/7.</p>
+      <ul class="service-list">
+        <li>HD & 4K camera installation</li>
+        <li>Remote viewing & monitoring</li>
+        <li>Indoor & outdoor solutions</li>
+        <li>Night vision & analytics</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M6 8h4M6 12h8"/></svg>
+      </div>
+      <h3>Data Networks</h3>
+      <p>Structured cabling, LAN/WAN design, and wireless network infrastructure for seamless connectivity.</p>
+      <ul class="service-list">
+        <li>Structured cabling (Cat5e/6/6A)</li>
+        <li>Wi-Fi access point installation</li>
+        <li>Network switches & routers</li>
+        <li>Fibre & copper termination</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h3>Access Control</h3>
+      <p>Smart entry systems to manage and restrict access to your facilities with precision.</p>
+      <ul class="service-list">
+        <li>Biometric & card readers</li>
+        <li>Electric gates & turnstiles</li>
+        <li>Intercom systems</li>
+        <li>Remote access management</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h3>PABX Systems</h3>
+      <p>Business telephone systems that streamline internal and external communication across your organisation.</p>
+      <ul class="service-list">
+        <li>IP & digital PABX</li>
+        <li>VoIP solutions</li>
+        <li>System programming & support</li>
+        <li>Extensions & handsets</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-bg-block">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 10L18 24v20c0 18 13 34 32 40 19-6 32-22 32-40V24L50 10z" fill="white" opacity="0.2" stroke="white" stroke-width="2"/>
+        <rect x="44" y="55" width="12" height="16" rx="2" fill="white" opacity="0.9"/>
+        <path d="M50 30l2.5 7.5H60l-6 4.5 2.5 7.5L50 45l-6.5 4.5 2.5-7.5-6-4.5h7.5z" fill="white" opacity="0.9"/>
+        <path d="M32 74 Q50 86 68 74" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+      <div class="about-tag">
+        <div class="about-tag-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="about-tag-text">
+          <strong>Trusted & Certified</strong>
+          <span>Professional installations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <span class="section-tag">Why Choose Breakwall</span>
+    <h2>BUILT TO <span>CONNECT.</span><br>BUILT TO PROTECT.</h2>
+    <p>Breakwall is a Cape Town-based technology solutions company specialising in the design, installation, and ongoing support of security and communications infrastructure for businesses of all sizes.</p>
+    <ul class="features-list">
+      <li class="feature-item">
+        <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>End-to-end project management from design to installation</span>
+      </li>
+      <li class="feature-item">
+        <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Ongoing maintenance and technical support packages available</span>
+      </li>
+      <li class="feature-item">
+        <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Trusted by businesses across the Western Cape</span>
+      </li>
+      <li class="feature-item">
+        <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Competitive pricing with transparent, no-surprise quotes</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-content">
+      <span class="section-tag" style="color: var(--teal-light);">Get In Touch</span>
+      <h2>LET'S BUILD SOMETHING <span>SOLID.</span></h2>
+      <p>Ready to upgrade your business infrastructure? Contact us today for a free consultation and quote.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-item-info">
+            <strong>083 429 2046</strong>
+            <span>Nicholas Blignaut</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-item-info">
+            <strong>nicholas@breakwall.co.za</strong>
+            <span>Email us anytime</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-item-info">
+            <strong>Cape Town, Western Cape</strong>
+            <span>Serving the greater Cape Town area</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <input type="text" class="form-input" placeholder="Your Name">
+      <input type="text" class="form-input" placeholder="Phone Number">
+      <input type="email" class="form-input" placeholder="Email Address">
+      <select class="form-input" style="appearance:none; cursor:pointer;">
+        <option value="" disabled selected style="color:#999">Service Interested In</option>
+        <option>CCTV Systems</option>
+        <option>Data Networks</option>
+        <option>Access Control</option>
+        <option>PABX Systems</option>
+        <option>Multiple Services</option>
+      </select>
+      <textarea class="form-input" placeholder="Tell us about your project..."></textarea>
+      <button class="form-btn">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BREAKWALL</div>
+  <div class="footer-services">
+    <span>CCTV</span>
+    <span>DATA NETWORKS</span>
+    <span>ACCESS CONTROL</span>
+    <span>PABX</span>
+  </div>
+  <div class="footer-copy">© 2025 Breakwall. All rights reserved.</div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+</script>
+
+</body>
+</html>
